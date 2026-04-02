@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#ddev-generated
+
+## Description: Toggle SPX (Simple Profiling eXtension)
+## Usage: spx on|off|enable|disable|toggle|status
+## Example: ddev spx on
+## ExecRaw: false
+## Flags: []
+## AutocompleteTerms: ["on", "off", "enable", "disable", "toggle", "status"]
+
+case "${1:-status}" in
+  on | enable)
+    enable_spx
+    ;;
+  off | disable)
+    disable_spx
+    ;;
+  toggle)
+    if php -m | grep -qi spx; then
+      disable_spx
+    else
+      enable_spx
+    fi
+    ;;
+  status)
+    if php -m | grep -qi spx; then
+      echo "SPX is enabled"
+    else
+      echo "SPX is disabled"
+    fi
+    ;;
+  *)
+    echo "Invalid argument: $1"
+    exit 1
+    ;;
+esac

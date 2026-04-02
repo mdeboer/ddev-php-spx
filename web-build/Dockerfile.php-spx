@@ -1,0 +1,21 @@
+#ddev-generated
+
+# Install runtime dependencies
+RUN DEBIAN_FRONTEND=noninteractive \
+  && apt-get update \
+  && apt-get install -y -o Dpkg::Options::="--force-confnew" --no-install-recommends --no-install-suggests \
+    zlib1g \
+  && apt-get clean \
+  && rm -Rf /var/lib/apt/lists/*
+
+# Copy php-spx module from build stage
+COPY --from=build-php-spx /tmp/php-spx/modules/spx.so /tmp/spx.so
+
+RUN mv /tmp/spx.so $(php${DDEV_PHP_VERSION} -r 'echo ini_get("extension_dir");') \
+  && echo "extension=spx.so" > "/etc/php/${DDEV_PHP_VERSION}/mods-available/spx.ini"
+
+# Copy FPM pool config
+ADD z-www-overrides-spx.conf /etc/php/$DDEV_PHP_VERSION/fpm/pool.d/
+
+# Copy utilities
+ADD enable_spx disable_spx /usr/local/bin/

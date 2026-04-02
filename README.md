@@ -3,11 +3,13 @@
 [![last commit](https://img.shields.io/github/last-commit/mdeboer/ddev-php-spx)](https://github.com/mdeboer/ddev-php-spx/commits)
 [![release](https://img.shields.io/github/v/release/mdeboer/ddev-php-spx)](https://github.com/mdeboer/ddev-php-spx/releases/latest)
 
-# DDEV Php Spx
+# DDEV php-spx (Simple Profiling eXtension)
 
 ## Overview
 
-This add-on integrates Php Spx into your [DDEV](https://ddev.com/) project.
+This add-on integrates [php-spx](https://github.com/NoiseByNorthwest/php-spx) (Simple Profiling eXtension) into
+your [DDEV](https://ddev.com/)
+project.
 
 ## Installation
 
@@ -20,10 +22,14 @@ After installation, make sure to commit the `.ddev` directory to version control
 
 ## Usage
 
-| Command | Description |
-| ------- | ----------- |
-| `ddev describe` | View service status and used ports for Php Spx |
-| `ddev logs -s php-spx` | Check Php Spx logs |
+| Command           | Description                               |
+|-------------------|-------------------------------------------|
+| `ddev spx status` | See whether SPX extension has been loaded |
+| `ddev spx on`     | Enable SPX extension                      |
+| `ddev spx off`    | Disable SPX extension                     |
+
+For information about the usage of SPX itself, please refer to the official documentation
+at https://github.com/NoiseByNorthwest/php-spx.
 
 ## Advanced Customization
 
@@ -39,8 +45,8 @@ Make sure to commit the `.ddev/.env.php-spx` file to version control.
 
 All customization options (use with caution):
 
-| Variable | Flag | Default |
-| -------- | ---- | ------- |
+| Variable               | Flag                     | Default                      |
+|------------------------|--------------------------|------------------------------|
 | `PHP_SPX_DOCKER_IMAGE` | `--php-spx-docker-image` | `ddev/ddev-utilities:latest` |
 
 ## Credits

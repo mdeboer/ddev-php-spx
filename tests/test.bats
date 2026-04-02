@@ -38,18 +38,30 @@ setup() {
   assert_success
 }
 
-health_checks() {
-  # Do something useful here that verifies the add-on
-
-  # You can check for specific information in headers:
-  # run curl -sfI https://${PROJNAME}.ddev.site
-  # assert_output --partial "HTTP/2 200"
-  # assert_output --partial "test_header"
-
-  # Or check if some command gives expected output:
-  DDEV_DEBUG=true run ddev launch
+ddev_spx_command_checks() {
+  run ddev spx on
   assert_success
-  assert_output --partial "FULLURL https://${PROJNAME}.ddev.site"
+  assert_output --partial "SPX is enabled"
+
+  run ddev spx status
+  assert_success
+  assert_output --partial "SPX is enabled"
+
+  run ddev php -m
+  assert_success
+  assert_line SPX
+
+  run ddev spx off
+  assert_success
+  assert_output --partial "SPX is disabled"
+
+  run ddev spx status
+  assert_success
+  assert_output --partial "SPX is disabled"
+
+  run ddev php -m
+  assert_success
+  refute_line SPX
 }
 
 teardown() {
@@ -71,7 +83,7 @@ teardown() {
   assert_success
   run ddev restart -y
   assert_success
-  health_checks
+  ddev_spx_command_checks
 }
 
 # bats test_tags=release
@@ -82,5 +94,5 @@ teardown() {
   assert_success
   run ddev restart -y
   assert_success
-  health_checks
+  ddev_spx_command_checks
 }
