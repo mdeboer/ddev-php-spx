@@ -9,4 +9,4 @@ project_files:
   - web-build/prepend.Dockerfile.php-spx
   - web-build/z-www-overrides-spx.conf
 
-ddev_version_constraint: '>= v1.24.3'
+ddev_version_constraint: '>= v1.24.10'
