@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
 #ddev-generated
+set -eu -o pipefail
 
-phpenmod -v "$DDEV_PHP_VERSION" spx
+if command -v php-zts >/dev/null; then
+  phpenmod spx
+else
+  phpenmod -v "$DDEV_PHP_VERSION" spx
+fi
 
-case "$DDEV_WEBSERVER_TYPE" in
+case "${DDEV_WEBSERVER_TYPE:-}" in
   "nginx-fpm" | "apache-fpm")
     killall -USR2 php-fpm 2>/dev/null || true
+    ;;
+  "generic")
+    supervisorctl restart 'webextradaemons:*' >/dev/null || true
     ;;
 esac
 

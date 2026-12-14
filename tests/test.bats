@@ -84,6 +84,21 @@ teardown() {
 
 @test "install from directory" {
   set -eu -o pipefail
+  mkdir -p .ddev/php
+  printf ';#ddev-generated\n' > .ddev/php/25-spx.ini
+  echo "# ddev add-on get ${DIR} with project ${PROJNAME} in $(pwd)" >&3
+  run ddev add-on get "${DIR}"
+  assert_success
+  assert_file_not_exists .ddev/php/25-spx.ini
+  run ddev restart -y
+  assert_success
+  ddev_spx_command_checks
+}
+
+@test "install from directory with ddev-frankenphp" {
+  set -eu -o pipefail
+  run ddev add-on get ddev/ddev-frankenphp
+  assert_success
   echo "# ddev add-on get ${DIR} with project ${PROJNAME} in $(pwd)" >&3
   run ddev add-on get "${DIR}"
   assert_success

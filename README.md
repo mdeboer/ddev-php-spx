@@ -20,6 +20,14 @@ ddev restart
 
 After installation, make sure to commit the `.ddev` directory to version control.
 
+### FrankenPHP
+
+The add-on also works with [ddev-frankenphp](https://github.com/ddev/ddev-frankenphp). SPX then comes from its thread-safe PHP packages (`php-zts-spx`) instead of being compiled.
+
+## Configuration
+
+SPX settings live in `.ddev/php/spx-settings.ini`. Remove the `#ddev-generated` line before changing it, so a later `ddev add-on get` doesn't overwrite your changes.
+
 ## Usage
 
 | Command           | Description                               |

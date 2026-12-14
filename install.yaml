@@ -1,8 +1,21 @@
 name: php-spx
 
+pre_install_actions:
+  - |
+    #ddev-description:Removing old files
+    file="${DDEV_APPROOT}/.ddev/php/25-spx.ini"
+    if [ -f "${file}" ]; then
+      if grep -q '#ddev-generated' "${file}"; then
+        rm -f "${file}"
+      else
+        echo "${file} has been modified. Move your changes to .ddev/php/spx-settings.ini, remove the file and try again."
+        exit 2
+      fi
+    fi
+
 project_files:
   - commands/web/spx
-  - php/25-spx.ini
+  - php/spx-settings.ini
   - web-build/disable_spx
   - web-build/Dockerfile.php-spx
   - web-build/enable_spx
