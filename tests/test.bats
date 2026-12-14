@@ -51,6 +51,11 @@ ddev_spx_command_checks() {
   assert_success
   assert_line SPX
 
+  echo '<?php' > index.php
+  run ddev exec "curl -s 'http://127.0.0.1/?SPX_KEY=dev&SPX_UI_URI=/'"
+  assert_success
+  assert_output --partial "SPX Control Panel"
+
   run ddev spx off
   assert_success
   assert_output --partial "SPX is disabled"

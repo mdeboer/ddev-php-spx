@@ -19,5 +19,5 @@ RUN DEBIAN_FRONTEND=noninteractive \
 RUN git clone -b release/latest --depth 1 https://github.com/NoiseByNorthwest/php-spx.git /tmp/php-spx \
   && cd /tmp/php-spx \
   && phpize \
-  && ./configure \
+  && ./configure --with-spx-assets-dir=/usr/share/misc/php-spx/assets \
   && make

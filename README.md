@@ -28,6 +28,11 @@ After installation, make sure to commit the `.ddev` directory to version control
 | `ddev spx on`     | Enable SPX extension                      |
 | `ddev spx off`    | Disable SPX extension                     |
 
+### Web UI
+
+After `ddev spx on`, open the SPX control panel at `https://<project>.ddev.site/?SPX_KEY=dev&SPX_UI_URI=/`. The
+request must be routed to a PHP script, e.g. through `index.php` as directory index or URL rewriting.
+
 For information about the usage of SPX itself, please refer to the official documentation
 at https://github.com/NoiseByNorthwest/php-spx.
 
